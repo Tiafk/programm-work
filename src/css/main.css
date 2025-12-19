@@ -11,7 +11,7 @@
   display: flex;
   width: 100%;
   height: 100%;
-  background: #5e5e5e;
+  background: #200909;
   opacity: 0.5;
   border-radius: 5px;
 }
@@ -56,57 +56,69 @@
   flex-direction: column;
 }
 .profile_container .profile_wrapper {
+  position: relative;
   display: flex;
+  flex-direction: column;
   width: 100%;
-  max-height: 20%;
+  height: 100%;
 }
 .profile_container .profile_wrapper .profile_back {
   display: flex;
-  min-height: 250px;
+  width: 100%;
+  height: 100%;
+  max-height: 180px;
+  min-height: 180px;
   user-select: none;
   align-items: center;
   overflow: hidden;
-  height: 30%;
-  border-radius: 5px;
-  mask: linear-gradient(#000 80%, rgba(0, 0, 0, 0.1333333333) 95%, rgba(0, 0, 0, 0));
+  border-radius: 12px 12px 0 0;
 }
 .profile_container .profile_wrapper .profile_back img {
   width: 100%;
 }
-.profile_container .profile_wrapper .profile {
-  position: absolute;
+.profile_container .profile_wrapper .wrapper-proffile {
+  position: relative;
+  display: flex;
+  width: 100%;
+  background-color: var(--colorProfile);
+  border-radius: 12px 12px 0 0;
+  margin-top: -15px;
+  padding: var(--profile-header-padding);
+}
+.profile_container .profile_wrapper .wrapper-proffile .profile {
+  position: relative;
   display: flex;
   align-self: end;
-  margin: 0 0 0 20px;
-  top: 30px;
+  margin-top: calc(var(--profile-avatar-size) * -1 / 2 - var(--profile-header-padding));
 }
-.profile_container .profile_wrapper .profile .profile__photo {
+.profile_container .profile_wrapper .wrapper-proffile .profile .profile__photo {
   display: flex;
   margin-right: 20px;
-  max-width: 200px;
-  max-height: 200px;
+  max-width: 135px;
+  max-height: 135px;
   border-radius: 50%;
   overflow: hidden;
   align-items: center;
-  box-shadow: 10px -10px 40px #3d5091;
+  border: 4px solid var(--colorProfile);
 }
-.profile_container .profile_wrapper .profile .profile__photo img {
+.profile_container .profile_wrapper .wrapper-proffile .profile .profile__photo img {
   width: 100%;
 }
-.profile_container .profile_wrapper .profile .person {
+.profile_container .profile_wrapper .wrapper-proffile .person {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  margin-top: 30px;
 }
-.profile_container .profile_wrapper .profile .person .person_name {
-  color: #fff;
+.profile_container .profile_wrapper .wrapper-proffile .person .person_name {
+  color: #2c2929;
   font-weight: 500;
   letter-spacing: 0.05em;
   line-height: 50px;
   font-size: 40px;
 }
-.profile_container .profile_wrapper .profile .person .person_other {
-  color: #fff;
+.profile_container .profile_wrapper .wrapper-proffile .person .person_other {
+  display: none;
+  color: #2c2929;
   font-size: 16px;
 }
 
@@ -128,6 +140,7 @@
   font-size: 16px;
   font-weight: 500;
   padding: 5px;
+  box-sizing: border-box;
 }
 .container_posts .post_btn {
   cursor: pointer;
@@ -265,14 +278,30 @@
 }
 .container .work-list .wrapper-work {
   display: flex;
+  width: 100%;
+  max-width: 269px;
   user-select: none;
+  justify-content: space-around;
   cursor: pointer;
   position: relative;
-  height: 128px;
+  max-height: 135px;
   border-radius: 6px;
   overflow: hidden;
   box-shadow: 0px 2px 4px #1a1a1a;
   transition: 0.3s;
+}
+.container .work-list .wrapper-work .pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.container .work-list .wrapper-work .pic img {
+  width: 100%;
+  height: auto;
+  min-height: 100%;
 }
 .container .work-list .wrapper-work:hover {
   transition: 0.3s;
@@ -321,6 +350,7 @@
 }
 .container .work-list .work .pic img {
   width: 100%;
+  object-fit: cover;
 }
 
 .popup-wrapper {
@@ -332,13 +362,17 @@
   z-index: 100;
   background: #5a5a5a;
   border-radius: 6px;
-  padding: 40px 60px;
+}
+.popup-wrapper .popup-content {
+  position: relative;
+  padding: 40px 60px 35px;
 }
 .popup-wrapper .text {
   user-select: none;
   font-size: 20px;
   color: #fff;
   font-weight: 500;
+  margin-right: 5px;
 }
 .popup-wrapper .createInput {
   outline: none;
@@ -347,15 +381,13 @@
   border-radius: 6px;
   padding: 5px 14px;
   color: #fff;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 400;
-  margin: 10px 0 30px 0;
 }
 .popup-wrapper .pic {
   display: flex;
   width: 100%;
-  justify-content: end;
-  margin-bottom: 10px;
+  margin-top: 5px;
 }
 .popup-wrapper .pic .addBtn {
   cursor: pointer;
@@ -381,6 +413,52 @@
   border-radius: 6px;
   background: transparent;
 }
+.popup-wrapper .popup-buttons {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+.popup-wrapper .form-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+.popup-wrapper .form-group:nth-child(3) {
+  flex-wrap: initial;
+}
+.popup-wrapper .form-group:nth-child(3) .image-upload {
+  display: flex;
+  width: 100%;
+  max-width: 265px;
+  flex-wrap: wrap-reverse;
+}
+.popup-wrapper .form-group:nth-child(3) .image-upload .image-preview {
+  width: 100%;
+}
+.popup-wrapper .form-group:nth-child(3) .image-upload .image-preview img {
+  width: 100%;
+}
+.popup-wrapper .popup-header h2 {
+  color: #fff;
+  margin-bottom: 30px;
+}
+.popup-wrapper .popup-header .close-btn {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #e2e1e1;
+  line-height: 1;
+  padding: 0 8px;
+  transition: 0.3s ease;
+}
+.popup-wrapper .popup-header .close-btn:hover {
+  color: #cc2525;
+  transition: 0.3s ease;
+}
 
 * {
   margin: 0;
@@ -392,7 +470,7 @@
 }
 
 body {
-  background: #494949;
+  background: #2b4d4a;
 }
 
 .app-wrapper-content {
@@ -417,3 +495,9 @@ body {
 .active {
   display: flex;
 }
+
+:root {
+  --colorProfile: #362a2a;
+  --profile-avatar-size: 150px;
+  --profile-header-padding: 20px;
+}/*# sourceMappingURL=main.css.map */

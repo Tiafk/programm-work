@@ -1,21 +1,24 @@
 import MyPosts from "./MyPost/MyPosts";
 
-function Profile() {
+function Profile({ userList }) {
   return (
     <div className="profile_container">
       <div className="profile_wrapper">
         <div className="profile_back">
-          <img src="https://phonoteka.org/uploads/posts/2021-05/1621824608_25-phonoteka_org-p-kosmicheskii-fon-dlya-saita-25.jpg" />
+          <img src={userList[0].BGphoto} />
         </div>
-        <div className="profile">
-          <div className="profile__photo">
-            <img src="https://sun9-29.userapi.com/impg/iYELjAew1VRcUBDaXKqJ0i5aF219unhSQnqs_Q/6p7Of6TAyqw.jpg?size=720x1280&quality=95&sign=24473c33dcf34d18b1b766a408f49974&type=album" />
+        <div className="wrapper-proffile">
+          <div className="profile">
+            <div className="profile__photo">
+              <img src={userList[0].photo} />
+            </div>
           </div>
           <div className="person">
-            <p className="person_name">Ruslan A.</p>
+            <p className="person_name">{userList[0].name}</p>
+            <p>Подробнее...</p>
             <div className="person_other">
-              <p className="other">Data of Birth: 17 august</p>
-              <p className="other">City: SPb</p>
+              <p className="other">Data of Birth: {userList[0].dataofbirth}</p>
+              <p className="other">City: {userList[0].city}</p>
               <p className="other">Education: Internet</p>
               <p className="other">Web site:</p>
             </div>

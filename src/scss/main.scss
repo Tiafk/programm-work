@@ -6,7 +6,7 @@
 @import './works';
 @import './workPopup';
 
-*{
+* {
   margin: 0;
   padding: 0;
 }
@@ -16,8 +16,9 @@
 }
 
 body {
-  background: #494949;
+  background: #2b4d4a;
 }
+
 .app-wrapper-content {
   display: flex;
   width: 100%;
@@ -25,6 +26,7 @@ body {
   flex-direction: column;
   grid-area: content;
 }
+
 .app-wrapper {
   display: grid;
   max-width: 1100px;
@@ -32,12 +34,21 @@ body {
   grid-template-rows: 60px 1fr;
   grid-template-columns: 2fr 10fr;
   gap: 10px;
-  grid-template-areas: 
-  "header header"
-  "nav content";
+  grid-template-areas:
+    "header header"
+    "nav content";
   padding: 0 5px;
 }
 
 .active {
   display: flex;
+}
+
+:root {
+  //color
+  --colorProfile: #362a2a;
+
+  //size 
+  --profile-avatar-size: 150px;
+  --profile-header-padding: 20px;
 }

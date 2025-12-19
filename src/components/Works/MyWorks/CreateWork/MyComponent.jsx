@@ -12,6 +12,11 @@ class MyComponent extends Component {
   handleClick = () => {
     // обработчик события клика на кнопке
     this.setState({ isClicked: true }); // обновляем состояние
+
+    // Вызываем функцию togglePopup из пропсов
+    if (this.props.togglePopup) {
+      this.props.togglePopup();
+    }
   };
 
   render() {

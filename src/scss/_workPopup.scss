@@ -7,13 +7,18 @@
   z-index: 100;
   background: #5a5a5a;
   border-radius: 6px;
-  padding: 40px 60px;
+
+  .popup-content {
+    position: relative;
+    padding: 40px 60px 35px;
+  }
 
   .text {
     user-select: none;
     font-size: 20px;
     color: #fff;
     font-weight: 500;
+    margin-right: 5px;
   }
 
   .createInput {
@@ -23,16 +28,14 @@
     border-radius: 6px;
     padding: 5px 14px;
     color: #fff;
-    font-size: 18px;
+    font-size: 14px;
     font-weight: 400;
-    margin: 10px 0 30px 0;
   }
 
   .pic {
     display: flex;
     width: 100%;
-    justify-content: end;
-    margin-bottom: 10px;
+    margin-top: 5px;
 
     .addBtn {
       cursor: pointer;
@@ -59,5 +62,63 @@
     align-self: center;
     border-radius: 6px;
     background: transparent;
+  }
+
+  .popup-buttons {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  .form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+
+  .form-group:nth-child(3) {
+    flex-wrap: initial;
+
+    .image-upload {
+      display: flex;
+      width: 100%;
+      max-width: 265px;
+      flex-wrap: wrap-reverse;
+
+      .image-preview {
+        width: 100%;
+
+        img {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  .popup-header {
+
+    h2 {
+      color: #fff;
+      margin-bottom: 30px;
+    }
+
+    .close-btn {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #e2e1e1;
+      line-height: 1;
+      padding: 0 8px;
+      transition: .3s ease;
+    }
+
+    .close-btn:hover {
+      color: #cc2525;
+      transition: .3s ease;
+    }
   }
 }
